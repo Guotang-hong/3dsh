@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6V6 排球少年</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="hud">
+      <div class="title-wrap">
+        <div class="mini-tag">青春熱血</div>
+        <h1>6V6 排球少年</h1>
+      </div>
+
+      <div class="scoreboard">
+        <div class="team team-blue">
+          <span>藍隊</span>
+          <strong id="blueScore">0</strong>
+        </div>
+        <div class="divider">:</div>
+        <div class="team team-red">
+          <strong id="redScore">0</strong>
+          <span>紅隊</span>
+        </div>
+      </div>
+
+      <div class="match-status">
+        <div id="touchCount" class="touch-count">觸球 0 / 3</div>
+        <div id="message" class="message">發球囉！</div>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="tips">WASD / 方向鍵 移動 · Space 跳起 · 靠近球後按 J 擊球 · R 重置</div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
