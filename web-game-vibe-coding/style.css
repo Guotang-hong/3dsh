@@ -30,6 +30,7 @@ body {
   display: block;
   width: 100vw;
   height: 100vh;
+  filter: saturate(1.08) contrast(1.03);
 }
 
 .hud {
@@ -37,7 +38,7 @@ body {
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(92vw, 720px);
+  width: min(94vw, 820px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,7 +48,9 @@ body {
   background: var(--panel);
   border: 1px solid var(--panel-border);
   backdrop-filter: blur(10px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.08);
   z-index: 10;
 }
 
@@ -69,6 +72,7 @@ h1 {
   font-size: clamp(1.2rem, 3vw, 2rem);
   font-weight: 800;
   letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .scoreboard {
@@ -86,6 +90,8 @@ h1 {
   border-radius: 12px;
   font-size: 1.1rem;
   letter-spacing: 0.08em;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.025), 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 160ms ease, background 160ms ease;
 }
 
 .team-blue {
@@ -129,6 +135,13 @@ h1 {
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 211, 110, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 211, 110, 0.08);
 }
 
 .tips {
@@ -144,21 +157,239 @@ h1 {
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.match-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.round-count {
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 244, 255, 0.16);
+  color: #d8f4ff;
+  background: rgba(216, 244, 255, 0.06);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 13, 24, 0.34);
+  backdrop-filter: blur(5px);
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.game-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay-card {
+  width: min(92vw, 430px);
+  text-align: center;
+  padding: 30px;
+  border-radius: 24px;
+  border: 1px solid rgba(126, 201, 255, 0.5);
+  background: linear-gradient(145deg, rgba(18, 48, 78, 0.95), rgba(7, 24, 43, 0.96));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.08);
+  animation: overlay-enter 380ms cubic-bezier(.2,.75,.25,1);
+}
+
+.overlay-tag {
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.overlay-card h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+}
+
+.overlay-card p {
+  margin: 0 0 22px;
+  color: #ccecff;
+  line-height: 1.7;
+}
+
+.overlay-card button {
+  min-width: 180px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  color: #082038;
+  background: linear-gradient(135deg, #86dcff, #ffd36e);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(78, 203, 255, 0.22);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.overlay-card button:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (max-width: 780px) {
   .hud {
-    flex-wrap: wrap;
-    justify-content: center;
+    top: 8px;
+    width: calc(100vw - 16px);
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 14px;
   }
 
-  .message {
-    min-width: 0;
+  .mini-tag {
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: 1.05rem;
+  }
+
+  .scoreboard {
+    gap: 6px;
+  }
+
+  .team {
+    gap: 5px;
+    padding: 5px 7px;
+    font-size: 0.78rem;
+  }
+
+  .team strong {
+    font-size: 1.25rem;
+  }
+
+  .divider {
+    font-size: 1.2rem;
+  }
+
+  .tips {
+    bottom: 8px;
+    max-width: calc(100vw - 24px);
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    line-height: 1.4;
     text-align: center;
-    width: 100%;
   }
 
-  .match-status {
-    justify-items: center;
+  .overlay-card {
+    padding: 22px 18px;
   }
+}
+
+@media (max-width: 780px), (pointer: coarse) {
+  .desktop-tips {
+    display: none;
+  }
+
+  .mobile-tips,
+  .mobile-controls {
+    display: flex;
+  }
+
+  .mobile-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 76px;
+    z-index: 12;
+    justify-content: space-between;
+    padding: 0 18px;
+    pointer-events: none;
+  }
+
+  .dpad,
+  .action-pad {
+    pointer-events: auto;
+  }
+
+  .dpad {
+    position: relative;
+    width: 136px;
+    height: 136px;
+  }
+
+  .dpad .control-button {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .dpad-up { left: 46px; top: 0; }
+  .dpad-left { left: 0; top: 46px; }
+  .dpad-right { right: 0; top: 46px; }
+  .dpad-down { left: 46px; bottom: 0; }
+
+  .action-pad {
+    position: relative;
+    width: 132px;
+    height: 136px;
+  }
+
+  .action-button {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    font-weight: 900;
+  }
+
+  .action-pad .jump-button { right: 0; top: 0; }
+  .action-pad .hit-button { left: 0; bottom: 8px; background: rgba(255, 117, 117, 0.72); }
+  .action-pad [data-key="Tab"] { right: 0; bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-card,
+  .team,
+  .overlay-card button {
+    animation: none;
+    transition: none;
+  }
+}
+
+.mobile-controls,
+.mobile-tips {
+  display: none;
+}
+
+.control-button {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  background: rgba(8, 26, 45, 0.78);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.08);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control-button.active {
+  transform: scale(0.92);
+  background: rgba(78, 203, 255, 0.58);
 }

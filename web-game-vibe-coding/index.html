@@ -9,7 +9,7 @@
   <body>
     <div class="hud">
       <div class="title-wrap">
-        <div class="mini-tag">青春熱血</div>
+        <div class="mini-tag">飛翔吧・青春排球</div>
         <h1>6V6 排球少年</h1>
       </div>
 
@@ -26,14 +26,40 @@
       </div>
 
       <div class="match-status">
-        <div id="touchCount" class="touch-count">觸球 0 / 3</div>
+        <div class="match-meta">
+          <span id="roundCount" class="round-count">第 1 回合</span>
+          <span id="touchCount" class="touch-count">觸球 0 / 3</span>
+        </div>
         <div id="message" class="message">發球囉！</div>
       </div>
     </div>
 
     <canvas id="gameCanvas"></canvas>
 
-    <div class="tips">WASD / 方向鍵 移動 · Space 跳起 · 靠近球後按 J 擊球 · R 重置</div>
+    <div class="tips"><span class="desktop-tips">WASD / 方向鍵移動 · Tab 切換 · Space 跳起 · J 擊球 · P 暫停 · R 重置</span><span class="mobile-tips">觸控方向鍵移動與操作</span></div>
+
+    <div id="gameOverlay" class="game-overlay">
+      <div class="overlay-card">
+        <div id="overlayTag" class="overlay-tag">青春排球對抗</div>
+        <h2 id="overlayTitle">準備上場！</h2>
+        <p id="overlayText">先拿到 5 分的隊伍獲勝。善用一傳、二傳與扣殺！</p>
+        <button id="overlayButton" type="button">開始比賽</button>
+      </div>
+    </div>
+
+    <div class="mobile-controls" aria-label="觸控操作">
+      <div class="dpad" aria-label="移動方向">
+        <button type="button" class="control-button dpad-up" data-key="KeyW" aria-label="向上">▲</button>
+        <button type="button" class="control-button dpad-left" data-key="KeyA" aria-label="向左">◀</button>
+        <button type="button" class="control-button dpad-right" data-key="KeyD" aria-label="向右">▶</button>
+        <button type="button" class="control-button dpad-down" data-key="KeyS" aria-label="向下">▼</button>
+      </div>
+      <div class="action-pad">
+        <button type="button" class="control-button action-button" data-key="Tab" aria-label="切換球員">換人</button>
+        <button type="button" class="control-button action-button jump-button" data-key="Space" aria-label="跳起">跳</button>
+        <button type="button" class="control-button action-button hit-button" data-key="KeyJ" aria-label="擊球">打</button>
+      </div>
+    </div>
 
     <script type="module" src="./game.js"></script>
   </body>
