@@ -3,62 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>6V6 排球少年</title>
+    <title>3D 霓虹貪食蛇</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <canvas id="gameCanvas"></canvas>
+
     <div class="hud">
-      <div class="title-wrap">
-        <div class="mini-tag">飛翔吧・青春排球</div>
-        <h1>6V6 排球少年</h1>
+      <div>
+        <span class="eyebrow">NEON GRID</span>
+        <h1>3D 貪食蛇</h1>
       </div>
-
-      <div class="scoreboard">
-        <div class="team team-blue">
-          <span>藍隊</span>
-          <strong id="blueScore">0</strong>
-        </div>
-        <div class="divider">:</div>
-        <div class="team team-red">
-          <strong id="redScore">0</strong>
-          <span>紅隊</span>
-        </div>
+      <div class="score-box">
+        <div><span>分數</span><strong id="score">0</strong></div>
+        <div><span>最佳</span><strong id="bestScore">0</strong></div>
+        <div><span>關卡</span><strong id="level">1</strong></div>
       </div>
-
-      <div class="match-status">
-        <div class="match-meta">
-          <span id="roundCount" class="round-count">第 1 回合</span>
-          <span id="touchCount" class="touch-count">觸球 0 / 3</span>
-        </div>
-        <div id="message" class="message">發球囉！</div>
+      <div class="hud-actions">
+        <button id="themeButton" class="theme-button" type="button">主題：霓虹</button>
+        <button id="soundButton" class="sound-button" type="button" aria-pressed="true">音效：開</button>
       </div>
     </div>
 
-    <canvas id="gameCanvas"></canvas>
-
-    <div class="tips"><span class="desktop-tips">WASD / 方向鍵移動 · Tab 切換 · Space 跳起 · J 擊球 · P 暫停 · R 重置</span><span class="mobile-tips">觸控方向鍵移動與操作</span></div>
+    <button id="pauseButton" class="pause-button" type="button" aria-label="暫停遊戲">Ⅱ</button>
+    <div class="status" id="status">準備開始</div>
 
     <div id="gameOverlay" class="game-overlay">
       <div class="overlay-card">
-        <div id="overlayTag" class="overlay-tag">青春排球對抗</div>
-        <h2 id="overlayTitle">準備上場！</h2>
-        <p id="overlayText">先拿到 5 分的隊伍獲勝。善用一傳、二傳與扣殺！</p>
-        <button id="overlayButton" type="button">開始比賽</button>
+        <span class="overlay-tag">ARCADE MODE</span>
+        <h2 id="overlayTitle">進入霓虹格子</h2>
+        <p id="overlayText">吃到能量球，避開牆壁、障礙與自己的身體。</p>
+        <button id="overlayButton" type="button">開始遊戲</button>
       </div>
     </div>
 
-    <div class="mobile-controls" aria-label="觸控操作">
-      <div class="dpad" aria-label="移動方向">
-        <button type="button" class="control-button dpad-up" data-key="KeyW" aria-label="向上">▲</button>
-        <button type="button" class="control-button dpad-left" data-key="KeyA" aria-label="向左">◀</button>
-        <button type="button" class="control-button dpad-right" data-key="KeyD" aria-label="向右">▶</button>
-        <button type="button" class="control-button dpad-down" data-key="KeyS" aria-label="向下">▼</button>
-      </div>
-      <div class="action-pad">
-        <button type="button" class="control-button action-button" data-key="Tab" aria-label="切換球員">換人</button>
-        <button type="button" class="control-button action-button jump-button" data-key="Space" aria-label="跳起">跳</button>
-        <button type="button" class="control-button action-button hit-button" data-key="KeyJ" aria-label="擊球">打</button>
-      </div>
+    <div class="mobile-controls" aria-label="觸控方向">
+      <button type="button" data-direction="up" aria-label="向上">▲</button>
+      <button type="button" data-direction="left" aria-label="向左">◀</button>
+      <button type="button" data-direction="down" aria-label="向下">▼</button>
+      <button type="button" data-direction="right" aria-label="向右">▶</button>
     </div>
 
     <script type="module" src="./game.js"></script>
